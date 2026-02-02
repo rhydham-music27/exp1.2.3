@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SVG Drawing Tool</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="draw_style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="toolbar">
+            <div class="tool-group">
+                <label for="colorPicker">Color</label>
+                <input type="color" id="colorPicker" value="#2563eb">
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group shapes">
+                <button class="tool-btn active" data-shape="rect" title="Rectangle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    </svg>
+                    <span>Rectangle</span>
+                </button>
+                <button class="tool-btn" data-shape="circle" title="Circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                    </svg>
+                    <span>Circle</span>
+                </button>
+                <button class="tool-btn" data-shape="line" title="Line">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="19" x2="19" y2="5"></line>
+                    </svg>
+                    <span>Line</span>
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="tool-group actions">
+                <button id="undoBtn" class="tool-btn" title="Undo Last Shape">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 7v6h6"></path>
+                        <path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"></path>
+                    </svg>
+                    <span>Undo</span>
+                </button>
+                <button id="clearBtn" class="tool-btn danger" title="Clear Canvas">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    <span>Clear</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="canvas-area">
+            <svg id="drawingCanvas" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="1" />
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </main>
+
+        <div class="status-bar">
+            <span id="coords">X: 0, Y: 0</span>
+            <span id="currentTool">Tool: Rectangle</span>
+        </div>
+    </div>
+    <script src="draw_script.js"></script>
+</body>
+
+</html>
